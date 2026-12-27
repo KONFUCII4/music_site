@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Данные и загруженные файлы
+data/
+uploads/*
+!uploads/.gitkeep
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
