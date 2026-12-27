@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Административная панель — Группа «Восход»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <h1>АДМИНИСТРАТИВНАЯ ПАНЕЛЬ</h1>
+    <p class="muted" id="who"></p>
+</header>
+<nav class="site-nav"></nav>
+<main>
+    <section class="card" id="login-block">
+        <h3>Вход для администратора</h3>
+        <form class="inline-form" id="login-form">
+            <input id="login-username" placeholder="Логин" required>
+            <input id="login-password" type="password" placeholder="Пароль" required>
+            <button type="submit">Войти</button>
+            <span class="msg" id="login-msg"></span>
+        </form>
+    </section>
+
+    <section id="admin-panels" hidden>
+        <div class="card">
+            <h3>Информация о группе</h3>
+            <form class="inline-form" id="band-form">
+                <input id="band-name" placeholder="Название группы" required>
+                <textarea id="band-desc" placeholder="Описание" style="width:300px"></textarea>
+                <input id="band-genre" placeholder="Жанр">
+                <input id="band-founded" placeholder="Год основания">
+                <button type="submit">Сохранить</button>
+                <span class="msg" id="band-msg"></span>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Участники</h3>
+            <div id="members-admin"></div>
+            <form class="inline-form" id="member-form">
+                <input id="member-name" placeholder="Имя" required>
+                <input id="member-role" placeholder="Роль">
+                <button type="submit">Добавить</button>
+                <span class="msg" id="member-msg"></span>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Новости</h3>
+            <div id="news-admin"></div>
+            <form class="inline-form" id="news-form">
+                <input id="news-title" placeholder="Заголовок" required>
+                <textarea id="news-text" placeholder="Текст новости" style="width:300px"></textarea>
+                <button type="submit">Опубликовать</button>
+                <span class="msg" id="news-msg"></span>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Мероприятия</h3>
+            <div id="events-admin"></div>
+            <form class="inline-form" id="event-form">
+                <input id="event-title" placeholder="Название" required>
+                <input type="date" id="event-date" required>
+                <input id="event-venue" placeholder="Место">
+                <textarea id="event-desc" placeholder="Описание" style="width:300px"></textarea>
+                <button type="submit">Создать</button>
+                <span class="msg" id="event-msg"></span>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Заказы билетов</h3>
+            <div id="orders-admin">Загрузка…</div>
+            <button class="secondary" id="orders-refresh">Обновить</button>
+        </div>
+
+        <div class="card">
+            <h3>Загрузка медиаматериалов</h3>
+            <form class="inline-form" id="media-form">
+                <input type="file" id="media-file" required>
+                <input id="media-title" placeholder="Название" required>
+                <input id="media-desc" placeholder="Описание">
+                <select id="media-kind">
+                    <option value="фото">фото</option>
+                    <option value="аудио">аудио</option>
+                    <option value="видео">видео</option>
+                </select>
+                <button type="submit">Загрузить</button>
+                <span class="msg" id="media-msg"></span>
+            </form>
+        </div>
+
+        <button class="secondary" id="logout-btn">Выйти</button>
+    </section>
+</main>
+<footer class="site-footer">© 2026 Группа «Восход»</footer>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
