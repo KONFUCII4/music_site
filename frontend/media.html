@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Медиа — Группа «Восход»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <h1>МЕДИА</h1>
+    <p class="muted">Фотографии, аудио- и видеоматериалы</p>
+</header>
+<nav class="site-nav"></nav>
+<main>
+    <div class="grid" id="media-grid">Загрузка…</div>
+</main>
+<footer class="site-footer">© 2026 Группа «Восход»</footer>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script>
+(async () => {
+    const box = document.getElementById("media-grid");
+    try {
+        const media = await apiGet("/api/media");
+        box.innerHTML = media.length ? media.map(m => {
+            const src = `/api/media/${m.id}/file`;
+            if (m.kind === "фото") return `<figure>
+                <a href="${src}"><img src="${src}" alt="${escapeHtml(m.title)}"></a>
+                <figcaption>${escapeHtml(m.title)} · <a href="${src}">скачать</a></figcaption>
+             </figure>`;
+            if (m.kind === "аудио") return `<figure class="card">
+                <h3>${escapeHtml(m.title)}</h3>
+                <audio controls src="${src}"></audio>
+                <figcaption><a href="${src}">скачать</a></figcaption>
+             </figure>`;
+            return `<figure class="card">
+                <h3>${escapeHtml(m.title)}</h3>
+                <video controls src="${src}" style="width:100%"></video>
+                <figcaption><a href="${src}">скачать</a></figcaption>
+             </figure>`;
+        }).join("") : "<p>Медиаматериалов пока нет.</p>";
+    } catch (e) {
+        box.innerHTML = `<p class="error">${escapeHtml(e.message)}</p>`;
+    }
+})();
+</script>
+</body>
+</html>

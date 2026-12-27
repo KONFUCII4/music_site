@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Концерты — Группа «Восход»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <h1>КОНЦЕРТЫ И МЕРОПРИЯТИЯ</h1>
+    <p class="muted">Предстоящие и прошедшие концерты, покупка билетов</p>
+</header>
+<nav class="site-nav"></nav>
+<main>
+    <div id="events-list">Загрузка…</div>
+</main>
+<footer class="site-footer">© 2026 Группа «Восход»</footer>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script>
+function orderForm(eventId, ticket) {
+    return `<form class="inline-form" data-event="${eventId}" data-ticket="${ticket.id}">
+        <input placeholder="Имя" required>
+        <input type="email" placeholder="E-mail" required>
+        <input placeholder="Телефон">
+        <input type="number" min="1" value="1" style="width:70px" title="Количество">
+        <button type="submit">Заказать</button>
+        <span class="msg"></span>
+    </form>`;
+}
+
+(async () => {
+    const box = document.getElementById("events-list");
+    try {
+        const events = await apiGet("/api/events");
+        const today = new Date().toISOString().slice(0, 10);
+        const html = events.map(ev => {
+            const past = ev.event_date < today;
+            const tickets = ev.tickets.map(t =>
+                `<div class="card" style="margin:8px 0">
+                    <p><b>${escapeHtml(t.type)}</b> — ${t.price} ₽, в наличии: ${t.quantity}</p>
+                    ${t.quantity > 0 ? orderForm(ev.id, t) : "<p class='muted'>Билетов нет</p>"}
+                 </div>`
+            ).join("");
+            return `<article class="card">
+                <h3>${escapeHtml(ev.title)} ${past ? "<span class='muted'>(прошедшее)</span>" : ""}</h3>
+                <p class="muted">${formatDate(ev.event_date)} · ${escapeHtml(ev.venue)}</p>
+                <p>${escapeHtml(ev.description)}</p>
+                ${tickets || "<p class='muted'>Продажа билетов ещё не открыта.</p>"}
+            </article>`;
+        }).join("") || "<p>Мероприятий пока нет.</p>";
+        box.innerHTML = html;
+
+        box.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const [name, email, phone, qty] = form.querySelectorAll("input");
+            const eventId = form.dataset.event;
+            const ticketId = form.dataset.ticket;
+            const msg = form.querySelector(".msg");
+            try {
+                const res = await apiSend(
+                    `/api/events/${eventId}/tickets/${ticketId}/order`, "POST",
+                    { customer_name: name.value, customer_email: email.value,
+                      customer_phone: phone.value, quantity: Number(qty.value) }
+                );
+                msg.textContent = `Заказ №${res.id} оформлен!`;
+                msg.className = "ok";
+            } catch (err) {
+                msg.textContent = err.message;
+                msg.className = "error";
+            }
+        });
+    } catch (e) {
+        box.innerHTML = `<p class="error">${escapeHtml(e.message)}</p>`;
+    }
+})();
+</script>
+</body>
+</html>

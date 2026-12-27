@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Рок-группа «Восход» — Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <h1>ГРУППА «ВОСХОД»</h1>
+    <p class="muted">Официальный сайт музыкальной рок-группы</p>
+</header>
+<nav class="site-nav"></nav>
+<main>
+    <section class="card" id="band-info">
+        <h3>О группе</h3>
+        <p>Загрузка…</p>
+    </section>
+    <section>
+        <h3>Участники группы</h3>
+        <div class="grid" id="members"></div>
+    </section>
+</main>
+<footer class="site-footer">© 2026 Группа «Восход»</footer>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script>
+(async () => {
+    try {
+        const band = await apiGet("/api/band");
+        document.getElementById("band-info").innerHTML =
+            `<h3>О группе</h3>
+             <p>${escapeHtml(band.description)}</p>
+             <p class="muted">Жанр: ${escapeHtml(band.genre)} · Основана: ${escapeHtml(band.founded)}</p>`;
+        const members = await apiGet("/api/band/members");
+        document.getElementById("members").innerHTML = members.map(m =>
+            `<figure class="card"><h3>${escapeHtml(m.name)}</h3>
+             <figcaption>${escapeHtml(m.role)}</figcaption></figure>`
+        ).join("") || "<p>Пока нет данных об участниках.</p>";
+    } catch (e) {
+        document.getElementById("band-info").innerHTML =
+            `<h3>О группе</h3><p class="error">${escapeHtml(e.message)}</p>`;
+    }
+})();
+</script>
+</body>
+</html>

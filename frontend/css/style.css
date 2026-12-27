@@ -1,0 +1,105 @@
+/* Тёмная тема в рок-стиле */
+:root {
+    --bg: #141414;
+    --panel: #1e1e1e;
+    --accent: #e6b800;
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header.site-header {
+    padding: 24px 32px 8px;
+}
+
+header.site-header h1 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+nav.site-nav {
+    display: flex;
+    gap: 18px;
+    padding: 12px 32px;
+    border-bottom: 1px solid #333;
+}
+
+nav.site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav.site-nav a.active,
+nav.site-nav a:hover {
+    color: var(--accent);
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.card h3 { margin-top: 0; color: var(--accent); }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+button {
+    background: var(--accent);
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #333;
+    color: var(--text);
+}
+
+input, textarea, select {
+    background: #101010;
+    color: var(--text);
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+form.inline-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+.grid figure { margin: 0; background: var(--panel); border-radius: 8px; padding: 8px; }
+.grid img { width: 100%; border-radius: 6px; }
+.grid figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+footer.site-footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 16px;
+    font-size: 13px;
+}
+
+.error { color: #ff7b7b; }
+.ok { color: #7bff9e; }
